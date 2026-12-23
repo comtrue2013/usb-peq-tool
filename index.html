@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ComTrue · PEQ Tool</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10141b;color:#e8edf5;font:14px system-ui,"Microsoft JhengHei";color-scheme:dark}
+main{max-width:1500px;margin:auto;padding:22px 3vw}header,nav,footer,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:23px;margin:0 auto 0 0;letter-spacing:-.6px}b,output,#stable{color:#60e0cd}small,label,.muted{color:#a4b1c4}
+input,select,button{font:inherit;background:#222b39;border:1px solid #384354;border-radius:6px;padding:7px 9px;color:inherit}
+button{cursor:pointer;font-weight:600}button:hover{border-color:#60e0cd}button:disabled{opacity:.45;cursor:default}
+.primary{background:#62dfcb;color:#102423;border-color:transparent}
+section{margin:16px 0;background:#171e29;border:1px solid #2b3544;border-radius:12px;padding:16px}
+nav{margin-top:20px}#name{width:130px}header input{width:64px;font:14px monospace}
+.push{margin-left:auto}canvas{display:block;width:100%;height:clamp(180px,28vh,330px);margin-top:8px}
+#bands{display:grid;grid-template-columns:68px repeat(15,minmax(68px,1fr));gap:6px;overflow:auto}
+.band{display:grid;grid-template-rows:20px 32px 124px 24px 32px 34px;gap:6px;align-items:center;text-align:center;font:14px Consolas,monospace}
+.band:first-child{text-align:left;color:#95a6bb;font:12px system-ui}
+.band input,.band select{width:100%;min-width:0;text-align:center;padding:6px 1px;background:#111822}
+.band:hover output{color:white}input[type=range]{writing-mode:vertical-lr;direction:rtl;accent-color:#60dfca;height:118px;margin:auto;width:22px;cursor:pointer}
+input::-webkit-inner-spin-button{appearance:none}#msg{overflow-wrap:anywhere}footer{margin-bottom:10px}#stable.bad{color:#ffad82}
+</style>
+<main>
+<header><h1><b>▥</b> ComTrue　PEQ Tool</h1><span class="muted" id="device">離線編輯</span>
+<label>VID <input id="vid" value="2FC6"></label><label>PID <input id="pid" value="7035"></label><button id="connect">連接 USB</button><button id="read" hidden disabled>讀取 R00</button></header>
+<nav>模式數 <select id="count"></select>模式 <select id="mode"></select><input id="name" aria-label="模式名稱">
+<button class="push" id="load">載入設定</button><input hidden type="file" id="file" accept=".txt,.json"><button id="save">儲存設定</button><button id="generate">輸出PEQ結果</button></nav>
+<section><div class="line"><strong>頻率響應</strong><small>20 Hz – 20 kHz　/　dB</small><span id="stable"></span><small class="push" id="source">手動</small><label><input type="checkbox" id="auto" disabled> 自動偵測</label>取樣率 (Hz)<select id="rate"></select></div>
+<canvas id="chart"></canvas></section>
+<section id="bands"></section>
+<footer><span id="msg" role="status">可離線調整。連接 USB 後會先讀取目前 Bank。</span><button class="primary push" id="write" disabled>寫入裝置</button></footer>
+<small>使用桌面版 Chrome 或 Edge。2FC6:7035 連線後自動讀取播放時脈，停止播放時可能保留上次的值。手動選擇取樣率會關閉自動偵測。寫入前請降低播放音量，並停止其他工具存取裝置。</small>
+</main>
+<script src="hid.js"></script><script src="engine.js"></script><script src="app.js"></script></html>
+
